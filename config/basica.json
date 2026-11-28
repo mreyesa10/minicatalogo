@@ -1,0 +1,8 @@
+{
+  "variante": "basica",
+  "nombre": "MiniCatálogo Básico",
+  "caracteristicas": {
+    "favoritos": false,
+    "descuentos": false
+  }
+}
