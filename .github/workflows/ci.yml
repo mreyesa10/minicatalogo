@@ -1,4 +1,4 @@
-# Flujo de integración continua (CI) de MiniCatálogo.
+# Flujo de integración y despliegue continuo (CI/CD) de MiniCatálogo.
 # Se ejecuta automáticamente en GitHub cada vez que se suben cambios.
 
 name: Integración continua
@@ -41,3 +41,16 @@ jobs:
         with:
           name: minicatalogo-build
           path: artefacto
+
+  desplegar:
+    # Solo se ejecuta si el trabajo anterior (las pruebas) terminó bien
+    needs: construir-y-probar
+    # Y solo cuando los cambios llegan a la rama main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pedir a Render que publique la nueva versión
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: curl --fail --silent --show-error "$RENDER_DEPLOY_HOOK_URL"
