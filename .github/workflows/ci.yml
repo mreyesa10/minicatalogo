@@ -1,0 +1,43 @@
+# Flujo de integración continua (CI) de MiniCatálogo.
+# Se ejecuta automáticamente en GitHub cada vez que se suben cambios.
+
+name: Integración continua
+
+# Cuándo se ejecuta: al subir cambios a estas ramas y en cada Pull Request
+on:
+  push:
+    branches: [main, develop, 'feature/**', 'fix/**']
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  construir-y-probar:
+    # El flujo corre en una máquina virtual con Linux que ofrece GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v7
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar las pruebas
+        run: npm test
+
+      - name: Generar el artefacto de construcción
+        run: |
+          mkdir artefacto
+          cp -r src config package.json package-lock.json artefacto/
+
+      - name: Subir el artefacto
+        uses: actions/upload-artifact@v7
+        with:
+          name: minicatalogo-build
+          path: artefacto
