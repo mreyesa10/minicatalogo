@@ -1,0 +1,8 @@
+{
+  "variante": "premium",
+  "nombre": "MiniCatálogo Premium",
+  "caracteristicas": {
+    "favoritos": true,
+    "descuentos": true
+  }
+}
