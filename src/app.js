@@ -5,7 +5,8 @@
 const express = require('express');
 const { listarProductos, buscarProductoPorId } = require('./datos');
 
-const DESCUENTO = 0.2; // 20 % de descuento en la variante premium
+const DESCUENTO = 0.1; // 10 % de descuento en la variante premium
+
 // Esta función recibe la configuración y devuelve la aplicación lista
 function crearApp(config) {
   const app = express();
