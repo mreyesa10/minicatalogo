@@ -3,7 +3,7 @@
 // se activan o no según la configuración de la variante.
 
 const express = require('express');
-const { listarProductos, buscarProductoPorId } = require('./datos');
+const { listarProductos, buscarProductoPorId, filtrarPorCategoria, listarCategorias } = require('./datos');
 
 const DESCUENTO = 0.1; // 10 % de descuento en la variante premium
 
@@ -33,9 +33,15 @@ function crearApp(config) {
     res.json({ estado: 'ok', variante: config.variante, nombre: config.nombre });
   });
 
-  // Listar todos los productos
+  // Listar todos los productos.
+  // Si la peticion trae ?categoria=xxx, devuelve solo los de esa categoria.
   app.get('/productos', function (req, res) {
-    res.json(listarProductos().map(aplicarDescuento));
+    let lista = listarProductos();
+    const categoria = req.query.categoria;
+    if (typeof categoria === 'string') {
+      lista = filtrarPorCategoria(categoria);
+    }
+    res.json(lista.map(aplicarDescuento));
   });
 
   // Consultar un producto por su id
@@ -46,6 +52,11 @@ function crearApp(config) {
       return res.status(404).json({ error: 'Producto no encontrado' });
     }
     res.json(aplicarDescuento(producto));
+  });
+
+  // Listar las categorias disponibles
+  app.get('/categorias', function (req, res) {
+    res.json(listarCategorias());
   });
 
   // --- Característica opcional: favoritos (solo en la variante premium) ---
