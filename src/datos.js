@@ -22,5 +22,14 @@ function buscarProductoPorId(id) {
   });
 }
 
+// Devuelve solo los productos de una categoria.
+// Convierte el texto a minusculas para que "Accesorios" y "accesorios"
+// funcionen igual.
+function filtrarPorCategoria(categoria) {
+  return productos.filter(function (producto) {
+    return producto.categoria === categoria.toLowerCase();
+  });
+}
+
 // Exportamos las funciones para usarlas desde otros archivos y en las pruebas
-module.exports = { listarProductos, buscarProductoPorId };
+module.exports = { listarProductos, buscarProductoPorId, filtrarPorCategoria };
