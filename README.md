@@ -60,6 +60,7 @@ $env:VARIANTE="premium"; npm start
 | GET /productos | Lista de productos | Todas |
 | GET /productos?categoria=xxx | Productos de una categoría | Todas |
 | GET /productos/:id | Un producto por su id | Todas |
+| GET /categorias | Lista de categorías disponibles | Todas |
 | POST /favoritos/:id | Marcar un producto como favorito | Premium |
 | GET /favoritos | Lista de favoritos | Premium |
 
