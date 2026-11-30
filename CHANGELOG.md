@@ -8,6 +8,7 @@ el versionado semántico (https://semver.org/lang/es/).
 ### Agregado
 - Filtro de productos por categoría en la ruta /productos
   (?categoria=xxx).
+- Nueva ruta /categorias que lista las categorías disponibles.
 - Pruebas automatizadas de los datos y del filtro.
 - README con instrucciones de uso.
 - Plantilla para los Pull Request.
