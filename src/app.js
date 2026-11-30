@@ -3,7 +3,7 @@
 // se activan o no según la configuración de la variante.
 
 const express = require('express');
-const { listarProductos, buscarProductoPorId, filtrarPorCategoria } = require('./datos');
+const { listarProductos, buscarProductoPorId, filtrarPorCategoria, listarCategorias } = require('./datos');
 
 const DESCUENTO = 0.1; // 10 % de descuento en la variante premium
 
@@ -52,6 +52,11 @@ function crearApp(config) {
       return res.status(404).json({ error: 'Producto no encontrado' });
     }
     res.json(aplicarDescuento(producto));
+  });
+
+  // Listar las categorias disponibles
+  app.get('/categorias', function (req, res) {
+    res.json(listarCategorias());
   });
 
   // --- Característica opcional: favoritos (solo en la variante premium) ---

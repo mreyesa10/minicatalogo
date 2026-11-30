@@ -31,5 +31,16 @@ function filtrarPorCategoria(categoria) {
   });
 }
 
+// Devuelve la lista de categorias sin repetirlas.
+function listarCategorias() {
+  const categorias = [];
+  productos.forEach(function (producto) {
+    if (!categorias.includes(producto.categoria)) {
+      categorias.push(producto.categoria);
+    }
+  });
+  return categorias;
+}
+
 // Exportamos las funciones para usarlas desde otros archivos y en las pruebas
-module.exports = { listarProductos, buscarProductoPorId, filtrarPorCategoria };
+module.exports = { listarProductos, buscarProductoPorId, filtrarPorCategoria, listarCategorias };
